@@ -1,0 +1,235 @@
+:root {
+  --bg-deep: #0b0d14;
+  --bg-panel: #151926;
+  --border-glow: #384364;
+  --gold: #ffd447;
+  --red-nes: #e63946;
+  --cyan-nes: #38bdf8;
+  --text-main: #f3f5f9;
+  --text-dim: #9aa6c0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1d2238 0%, var(--bg-deep) 65%);
+  color: var(--text-main);
+  font-family: "Segoe UI", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 18px 14px 32px;
+}
+
+.arcade-wrapper {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.arcade-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-panel);
+  border: 2px solid var(--border-glow);
+  border-radius: 12px;
+  padding: 12px 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.title-block .badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #111;
+  background: var(--gold);
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
+
+.title-block h1 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.title-block .zh-sub {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cyan-nes);
+  margin-left: 6px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn {
+  appearance: none;
+  border: 1.5px solid #495782;
+  background: #1f263b;
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover {
+  background: #2b3552;
+  border-color: var(--cyan-nes);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-stage {
+  border-color: #b45309;
+  background: #3b200d;
+  color: #fde68a;
+}
+
+.btn-stage:hover {
+  background: #5c3111;
+  border-color: var(--gold);
+}
+
+.btn-accent {
+  border-color: #0e7490;
+  background: #133646;
+}
+
+.cabinet-bezel {
+  background: linear-gradient(145deg, #1b2030, #0d1018);
+  border: 4px solid #2e3856;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.05);
+}
+
+.screen-frame {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #05070c;
+  background: #000;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  user-select: none;
+}
+
+.touch-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-panel);
+  border: 1.5px solid #2a3350;
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.dpad-group {
+  display: flex;
+  gap: 10px;
+}
+
+.pad-btn {
+  appearance: none;
+  border: 2px solid #485680;
+  background: #222a42;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.pad-btn:active,
+.pad-btn.active {
+  background: #3a4c7a;
+  border-color: var(--gold);
+  transform: translateY(1px);
+}
+
+.pad-jump {
+  background: #7f1d1d;
+  border-color: var(--red-nes);
+  min-width: 190px;
+}
+
+.pad-jump:active,
+.pad-jump.active {
+  background: #b91c1c;
+  border-color: var(--gold);
+}
+
+.guide-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.guide-card {
+  background: var(--bg-panel);
+  border: 1.5px solid #2a3350;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.guide-card h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--gold);
+}
+
+.guide-card ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-dim);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.guide-card strong {
+  color: var(--text-main);
+}
+
+code {
+  background: #232a42;
+  color: #fde68a;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12.5px;
+}

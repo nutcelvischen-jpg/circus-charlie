@@ -1,0 +1,21 @@
+# Heavy uncropped 2K intermediates & local QA contact sheets
+assets/raw/
+scripts/*_check.png
+
+# Secrets, tokens & credentials (never commit)
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*secret*
+*credential*
+token*
+
+# Dependencies & OS / Python artifacts
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

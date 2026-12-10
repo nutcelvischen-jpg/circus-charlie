@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>馬戲團 Circus Charlie — 網頁重製版 (Nano Banana 3 美術)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="arcade-wrapper">
+    <header class="arcade-header">
+      <div class="title-block">
+        <span class="badge">NES 經典復刻 · 雙關卡版</span>
+        <h1>CIRCUS CHARLIE <span class="zh-sub">紅白機《馬戲團》</span></h1>
+      </div>
+      <div class="toolbar">
+        <button id="btnStage1" class="btn btn-stage" type="button">第 1 關：跳火圈</button>
+        <button id="btnStage2" class="btn btn-stage" type="button">第 2 關：踩球</button>
+        <button id="btnPause" class="btn" type="button">暫停 (P)</button>
+        <button id="btnRestart" class="btn" type="button">重開 (R)</button>
+        <button id="btnMute" class="btn btn-accent" type="button">音效：開 (M)</button>
+      </div>
+    </header>
+
+    <main class="cabinet-bezel">
+      <div class="screen-frame">
+        <canvas id="gameCanvas" width="960" height="540"></canvas>
+      </div>
+    </main>
+
+    <section class="touch-controls" aria-label="虛擬控制器">
+      <div class="dpad-group">
+        <button id="touchLeft" class="pad-btn" type="button">◀ 後退 / 左 (←)</button>
+        <button id="touchRight" class="pad-btn" type="button">▶ 前進 / 右 (→)</button>
+      </div>
+      <button id="touchJump" class="pad-btn pad-jump" type="button">▲ 跳躍 (SPACE / ↑)</button>
+    </section>
+
+    <footer class="guide-panel">
+      <div class="guide-card">
+        <h2>操作說明</h2>
+        <ul>
+          <li><strong>移動：</strong>方向鍵 <code>←</code> / <code>→</code> 或 <code>A</code> / <code>D</code>（加速前進或微調後退）</li>
+          <li><strong>跳躍：</strong>空白鍵 <code>Space</code>、<code>↑</code> 或 <code>W</code></li>
+          <li><strong>快捷鍵：</strong><code>P</code> 暫停、<code>R</code> 重新開始、<code>M</code> 開關 8-bit 音樂與音效</li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <h2>關卡目標</h2>
+        <ul>
+          <li><strong>Stage 01 獅子跳火圈：</strong>騎乘獅子穿過火圈（+100）與跳過火盆（+200），穿過金幣火圈（+500），一路衝到 <code>0M</code> 終點台！</li>
+          <li><strong>Stage 02 踩球跳躍：</strong>腳踩馬戲團彩球前進，在撞上迎面滾來的球之前跳上新球（+500），連跳越過一球可得（+1000）！</li>
+        </ul>
+      </div>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
