@@ -6,67 +6,51 @@
   <meta name="theme-color" content="#0b0d14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>馬戲團 Circus Charlie — 網頁重製版 (Nano Banana 3 美術)</title>
+  <title>馬戲團 Circus Charlie</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="assets/sprites/sprite_clown_lion.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="arcade-wrapper">
-    <header class="arcade-header">
-      <div class="title-block">
-        <span class="badge">NES 經典復刻 · 雙關卡版</span>
-        <h1>CIRCUS CHARLIE <span class="zh-sub">紅白機《馬戲團》</span></h1>
-      </div>
-      <div class="toolbar">
-        <button id="btnStage1" class="btn btn-stage" type="button">第 1 關：跳火圈</button>
-        <button id="btnStage2" class="btn btn-stage" type="button">第 2 關：踩球</button>
-        <button id="btnPause" class="btn" type="button">暫停 (P)</button>
-        <button id="btnRestart" class="btn" type="button">重開 (R)</button>
-        <button id="btnMute" class="btn btn-accent" type="button">音效：開 (M)</button>
-      </div>
-    </header>
+  <div class="handheld-stage" id="handheldStage">
+    <div class="arcade-wrapper">
+      <header class="arcade-header">
+        <div class="title-block">
+          <h1>CIRCUS CHARLIE <span class="zh-sub">紅白機《馬戲團》</span></h1>
+        </div>
+        <div class="toolbar">
+          <button id="btnStage1" class="btn btn-stage" type="button">1關</button>
+          <button id="btnStage2" class="btn btn-stage" type="button">2關</button>
+          <button id="btnFullscreen" class="btn btn-fullscreen" type="button">⛶ 橫向全螢幕</button>
+          <button id="btnPause" class="btn" type="button">暫停</button>
+          <button id="btnRestart" class="btn" type="button">重開</button>
+          <button id="btnMute" class="btn btn-accent" type="button">音效：開</button>
+        </div>
+      </header>
 
-    <main class="cabinet-bezel">
-      <div class="screen-frame">
-        <canvas id="gameCanvas" width="960" height="540"></canvas>
-      </div>
-    </main>
+      <main class="cabinet-bezel">
+        <div class="screen-frame">
+          <canvas id="gameCanvas" width="960" height="540"></canvas>
+        </div>
+      </main>
 
-    <section class="touch-controls" aria-label="虛擬遊戲手把">
-      <div class="dpad-group">
-        <button id="touchLeft" class="pad-btn pad-dir" type="button" aria-label="後退或向左">
-          <span class="pad-icon">◀</span>
-          <span class="pad-label">後退 <span class="key-hint">(←)</span></span>
+      <section class="touch-controls" aria-label="虛擬遊戲手把">
+        <div class="dpad-group">
+          <button id="touchLeft" class="pad-btn pad-dir" type="button" aria-label="後退或向左">
+            <span class="pad-icon">◀</span>
+            <span class="pad-label">後退</span>
+          </button>
+          <button id="touchRight" class="pad-btn pad-dir pad-forward" type="button" aria-label="前進或向右">
+            <span class="pad-icon">▶</span>
+            <span class="pad-label">前進</span>
+          </button>
+        </div>
+        <button id="touchJump" class="pad-btn pad-jump" type="button" aria-label="跳躍">
+          <span class="pad-icon">▲</span>
+          <span class="pad-label">跳躍</span>
         </button>
-        <button id="touchRight" class="pad-btn pad-dir pad-forward" type="button" aria-label="前進或向右">
-          <span class="pad-icon">▶</span>
-          <span class="pad-label">前進 <span class="key-hint">(→)</span></span>
-        </button>
-      </div>
-      <button id="touchJump" class="pad-btn pad-jump" type="button" aria-label="跳躍">
-        <span class="pad-icon">▲</span>
-        <span class="pad-label">跳躍 <span class="key-hint">(SPACE)</span></span>
-      </button>
-    </section>
-
-    <footer class="guide-panel">
-      <div class="guide-card">
-        <h2>操作說明</h2>
-        <ul>
-          <li><strong>手機觸控：</strong>左手按住 <code>◀ 後退</code> / <code>▶ 前進</code>，右手同時點擊 <code>▲ 跳躍</code>（支援雙指同時操作，橫屏自動變掌機模式！）</li>
-          <li><strong>電腦鍵盤：</strong>方向鍵 <code>←</code> / <code>→</code> 或 <code>A</code> / <code>D</code> 移動，<code>Space</code> / <code>↑</code> / <code>W</code> 跳躍</li>
-          <li><strong>快捷鍵：</strong><code>P</code> 暫停、<code>R</code> 重新開始、<code>M</code> 開關 8-bit 音樂與音效</li>
-        </ul>
-      </div>
-      <div class="guide-card">
-        <h2>關卡目標</h2>
-        <ul>
-          <li><strong>Stage 01 獅子跳火圈：</strong>騎乘獅子穿過火圈（+100）與跳過火盆（+200），穿過金幣火圈（+500），一路衝到 <code>0M</code> 終點台！</li>
-          <li><strong>Stage 02 踩球跳躍：</strong>腳踩馬戲團彩球前進，在撞上迎面滾來的球之前跳上新球（+500），連跳越過一球可得（+1000）！</li>
-        </ul>
-      </div>
-    </footer>
+      </section>
+    </div>
   </div>
 
   <script src="game.js"></script>

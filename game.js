@@ -330,9 +330,77 @@
   // Toolbar UI Buttons
   const btnStage1 = document.getElementById("btnStage1");
   const btnStage2 = document.getElementById("btnStage2");
+  const btnFullscreen = document.getElementById("btnFullscreen");
   const btnPause = document.getElementById("btnPause");
   const btnRestart = document.getElementById("btnRestart");
   const btnMute = document.getElementById("btnMute");
+
+  function isInLandscapeFullscreen() {
+    return (
+      document.body.classList.contains("force-landscape") ||
+      Boolean(document.fullscreenElement || document.webkitFullscreenElement)
+    );
+  }
+
+  function updateFullscreenBtnLabel() {
+    if (!btnFullscreen) return;
+    btnFullscreen.textContent = isInLandscapeFullscreen() ? "✕ 退出橫向" : "⛶ 橫向全螢幕";
+  }
+
+  function withTimeout(promise, ms) {
+    if (!promise || typeof promise.then !== "function") return Promise.resolve();
+    return Promise.race([
+      promise.catch(() => {}),
+      new Promise((resolve) => setTimeout(resolve, ms)),
+    ]);
+  }
+
+  async function toggleLandscapeFullscreen() {
+    SoundFX.unlock();
+    if (isInLandscapeFullscreen()) {
+      document.body.classList.remove("force-landscape");
+      if (screen.orientation && screen.orientation.unlock) {
+        try {
+          screen.orientation.unlock();
+        } catch (_err) {}
+      }
+      const exitFn = document.exitFullscreen || document.webkitExitFullscreen;
+      if ((document.fullscreenElement || document.webkitFullscreenElement) && exitFn) {
+        try {
+          await withTimeout(exitFn.call(document), 200);
+        } catch (_err) {}
+      }
+      updateFullscreenBtnLabel();
+      return;
+    }
+
+    const rootEl = document.documentElement;
+    const reqFs = rootEl.requestFullscreen || rootEl.webkitRequestFullscreen;
+    if (reqFs) {
+      try {
+        await withTimeout(reqFs.call(rootEl), 180);
+      } catch (_err) {}
+    }
+    if (screen.orientation && screen.orientation.lock) {
+      try {
+        await withTimeout(screen.orientation.lock("landscape"), 180);
+      } catch (_err) {}
+    }
+
+    // Fallback for iPhone Safari / orientation-locked portrait phones
+    if (window.innerHeight > window.innerWidth) {
+      document.body.classList.add("force-landscape");
+    }
+    updateFullscreenBtnLabel();
+  }
+
+  if (btnFullscreen) {
+    btnFullscreen.addEventListener("click", toggleLandscapeFullscreen);
+  }
+  document.addEventListener("fullscreenchange", updateFullscreenBtnLabel);
+  document.addEventListener("webkitfullscreenchange", updateFullscreenBtnLabel);
+  window.addEventListener("orientationchange", updateFullscreenBtnLabel);
+  window.addEventListener("resize", updateFullscreenBtnLabel);
 
   btnStage1.addEventListener("click", () => {
     SoundFX.unlock();
@@ -350,22 +418,36 @@
 
   function toggleMuteUI() {
     const m = SoundFX.toggleMute();
-    btnMute.textContent = m ? "音效：關 (M)" : "音效：開 (M)";
+    btnMute.textContent = m ? "音效：關" : "音效：開";
   }
 
   function togglePause() {
     if (game.state !== "PLAYING") return;
     game.paused = !game.paused;
-    btnPause.textContent = game.paused ? "繼續 (P)" : "暫停 (P)";
+    btnPause.textContent = game.paused ? "繼續" : "暫停";
   }
 
-  // Click on canvas during TITLE / GAME_OVER / VICTORY
+  function getCanvasPoint(e) {
+    const rect = canvas.getBoundingClientRect();
+    const isRotated =
+      document.body.classList.contains("force-landscape") && window.innerHeight > window.innerWidth;
+    if (isRotated) {
+      return {
+        cx: ((e.clientY - rect.top) / rect.height) * W,
+        cy: (1 - (e.clientX - rect.left) / rect.width) * H,
+      };
+    }
+    return {
+      cx: ((e.clientX - rect.left) / rect.width) * W,
+      cy: ((e.clientY - rect.top) / rect.height) * H,
+    };
+  }
+
+  // Click on canvas during TITLE / STAGE_INTRO / GAME_OVER / VICTORY
   canvas.addEventListener("click", (e) => {
     SoundFX.unlock();
     if (game.state === "TITLE") {
-      const rect = canvas.getBoundingClientRect();
-      const cy = ((e.clientY - rect.top) / rect.height) * H;
-      const cx = ((e.clientX - rect.left) / rect.width) * W;
+      const { cx, cy } = getCanvasPoint(e);
       // Stage 1 / Stage 2 clickable buttons on title screen
       if (cy >= 340 && cy <= 405) {
         if (cx >= 220 && cx <= 460) {
@@ -516,7 +598,7 @@
     game.bonus = 5000;
     game.bonusTimer = 0;
     game.paused = false;
-    btnPause.textContent = "暫停 (P)";
+    btnPause.textContent = "暫停";
     game.state = "STAGE_INTRO";
     game.stateTimer = 1.65;
     game.invulnTimer = 0;

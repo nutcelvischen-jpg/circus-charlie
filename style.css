@@ -6,7 +6,6 @@
   --red-nes: #e63946;
   --cyan-nes: #38bdf8;
   --text-main: #f3f5f9;
-  --text-dim: #9aa6c0;
 }
 
 * {
@@ -16,11 +15,13 @@
 
 html,
 body {
+  margin: 0;
+  padding: 0;
   overscroll-behavior: none;
+  background: var(--bg-deep);
 }
 
 body {
-  margin: 0;
   min-height: 100vh;
   background: radial-gradient(circle at top, #1d2238 0%, var(--bg-deep) 65%);
   color: var(--text-main);
@@ -28,7 +29,13 @@ body {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 18px 14px 32px;
+  padding: 16px 14px 28px;
+}
+
+.handheld-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
 .arcade-wrapper {
@@ -36,7 +43,7 @@ body {
   max-width: 1000px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .arcade-header {
@@ -44,35 +51,23 @@ body {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   background: var(--bg-panel);
   border: 2px solid var(--border-glow);
   border-radius: 12px;
-  padding: 12px 16px;
+  padding: 10px 14px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-}
-
-.title-block .badge {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #111;
-  background: var(--gold);
-  padding: 2px 8px;
-  border-radius: 4px;
-  margin-bottom: 4px;
 }
 
 .title-block h1 {
   margin: 0;
-  font-size: 20px;
+  font-size: 19px;
   letter-spacing: 0.04em;
   color: #ffffff;
 }
 
 .title-block .zh-sub {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--cyan-nes);
   margin-left: 6px;
@@ -81,7 +76,7 @@ body {
 .toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 7px;
 }
 
 .btn {
@@ -91,7 +86,7 @@ body {
   color: var(--text-main);
   font-size: 13px;
   font-weight: 600;
-  padding: 7px 12px;
+  padding: 7px 11px;
   border-radius: 8px;
   cursor: pointer;
   touch-action: manipulation;
@@ -118,6 +113,17 @@ body {
   border-color: var(--gold);
 }
 
+.btn-fullscreen {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, #422006 0%, #271303 100%);
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.btn-fullscreen:hover {
+  background: #5c2d08;
+}
+
 .btn-accent {
   border-color: #0e7490;
   background: #133646;
@@ -127,7 +133,7 @@ body {
   background: linear-gradient(145deg, #1b2030, #0d1018);
   border: 4px solid #2e3856;
   border-radius: 16px;
-  padding: 12px;
+  padding: 10px;
   box-shadow:
     0 18px 48px rgba(0, 0, 0, 0.65),
     inset 0 0 0 2px rgba(255, 255, 255, 0.05);
@@ -224,7 +230,7 @@ body {
 .pad-jump {
   background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%);
   border-color: #f87171;
-  min-width: 150px;
+  min-width: 140px;
   box-shadow: 0 4px 0 #450a0a, 0 8px 16px rgba(185, 28, 28, 0.35);
 }
 
@@ -236,50 +242,10 @@ body {
   transform: translateY(3px);
 }
 
-.guide-panel {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 12px;
-}
-
-.guide-card {
-  background: var(--bg-panel);
-  border: 1.5px solid #2a3350;
-  border-radius: 12px;
-  padding: 12px 16px;
-}
-
-.guide-card h2 {
-  margin: 0 0 8px;
-  font-size: 15px;
-  color: var(--gold);
-}
-
-.guide-card ul {
-  margin: 0;
-  padding-left: 18px;
-  color: var(--text-dim);
-  font-size: 13.5px;
-  line-height: 1.65;
-}
-
-.guide-card strong {
-  color: var(--text-main);
-}
-
-code {
-  background: #232a42;
-  color: #fde68a;
-  padding: 1px 6px;
-  border-radius: 4px;
-  font-family: Consolas, Monaco, monospace;
-  font-size: 12.5px;
-}
-
-/* Portrait Mobile Layout: fit game screen + thumb-friendly arcade buttons cleanly */
-@media (max-width: 768px) {
+/* Mobile Portrait: clean compact top bar + full-width screen + big thumb controls */
+@media (max-width: 768px) and (orientation: portrait) {
   body {
-    padding: 8px 8px calc(16px + env(safe-area-inset-bottom));
+    padding: 8px 8px calc(14px + env(safe-area-inset-bottom));
   }
 
   .arcade-wrapper {
@@ -288,19 +254,15 @@ code {
 
   .arcade-header {
     padding: 8px 10px;
-    gap: 8px;
-  }
-
-  .title-block .badge {
-    display: none;
+    gap: 6px;
   }
 
   .title-block h1 {
-    font-size: 16px;
+    font-size: 15px;
   }
 
   .title-block .zh-sub {
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .toolbar {
@@ -310,18 +272,20 @@ code {
     gap: 6px;
   }
 
-  .toolbar .btn-stage {
-    grid-column: span 1;
+  #btnFullscreen {
+    grid-column: span 3;
+    padding: 8px 10px;
+    font-size: 13px;
   }
 
   .btn {
     font-size: 12px;
-    padding: 6px 8px;
+    padding: 6px 6px;
     text-align: center;
   }
 
   .cabinet-bezel {
-    padding: 5px;
+    padding: 4px;
     border-width: 2px;
     border-radius: 10px;
   }
@@ -330,15 +294,11 @@ code {
     border-radius: 6px;
   }
 
-  .key-hint {
-    display: none;
-  }
-
   .touch-controls {
     position: sticky;
     bottom: max(8px, env(safe-area-inset-bottom));
     z-index: 20;
-    padding: 10px 10px;
+    padding: 10px;
     background: rgba(17, 22, 36, 0.96);
     border: 2px solid #384364;
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
@@ -357,10 +317,10 @@ code {
   }
 
   .pad-jump {
-    min-width: 112px;
+    min-width: 110px;
     min-height: 80px;
     border-radius: 999px;
-    padding: 10px 16px;
+    padding: 10px 14px;
   }
 
   .pad-icon {
@@ -372,61 +332,94 @@ code {
   }
 }
 
-/* Landscape Mobile Console Mode: full-width canvas + translucent corner buttons */
-@media (max-height: 540px) and (orientation: landscape) {
+/* Native Landscape Handheld Mode (mobile/short screens) */
+@media (max-height: 560px) and (orientation: landscape) {
+  html,
   body {
-    padding: 4px 8px;
+    height: 100%;
+    overflow: hidden;
+    background: #05070c;
+  }
+
+  body {
+    padding: 0;
+    display: block;
+  }
+
+  .handheld-stage {
+    position: relative;
+    width: 100vw;
+    height: 100dvh;
+    align-items: center;
+    justify-content: center;
+    background: #05070c;
   }
 
   .arcade-wrapper {
-    gap: 4px;
-    max-width: 100%;
-    align-items: center;
-  }
-
-  .arcade-header {
+    position: relative;
     width: 100%;
-    padding: 4px 10px;
-    gap: 8px;
+    height: 100%;
+    max-width: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
   }
 
-  .title-block .badge,
-  .guide-panel,
-  .key-hint {
+  .title-block {
     display: none;
   }
 
-  .title-block h1 {
-    font-size: 14px;
-  }
-
-  .title-block .zh-sub {
-    font-size: 12px;
+  .arcade-header {
+    position: fixed;
+    top: max(4px, env(safe-area-inset-top));
+    right: max(8px, env(safe-area-inset-right));
+    z-index: 40;
+    width: auto;
+    padding: 3px 6px;
+    border-radius: 999px;
+    border-width: 1px;
+    background: rgba(12, 16, 28, 0.84);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
   }
 
   .toolbar {
-    width: auto;
     display: flex;
-    gap: 5px;
+    flex-wrap: nowrap;
+    gap: 4px;
   }
 
   .btn {
     font-size: 11px;
-    padding: 4px 8px;
+    padding: 3px 7px;
+    border-radius: 6px;
   }
 
   .cabinet-bezel {
-    padding: 4px;
-    border-width: 2px;
-    border-radius: 10px;
-    width: fit-content;
-    margin: 0 auto;
+    padding: 36px 0 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  .screen-frame {
+    border: none;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   #gameCanvas {
     width: auto;
-    height: calc(100vh - 60px);
-    max-width: calc(100vw - 24px);
+    height: calc(100dvh - 38px);
+    max-width: 100vw;
     aspect-ratio: 16 / 9;
   }
 
@@ -435,7 +428,7 @@ code {
     left: max(12px, env(safe-area-inset-left));
     right: max(12px, env(safe-area-inset-right));
     bottom: max(10px, env(safe-area-inset-bottom));
-    z-index: 30;
+    z-index: 35;
     background: transparent;
     border: none;
     box-shadow: none;
@@ -449,22 +442,187 @@ code {
 
   .pad-btn {
     pointer-events: auto;
-    opacity: 0.84;
+    opacity: 0.78;
   }
 
   #touchLeft {
     min-width: 68px;
     min-height: 68px;
+    padding: 6px 10px;
   }
 
   #touchRight {
-    min-width: 84px;
+    min-width: 82px;
     min-height: 68px;
+    padding: 6px 12px;
   }
 
   .pad-jump {
-    min-width: 96px;
-    min-height: 82px;
+    opacity: 0.84;
+    min-width: 92px;
+    min-height: 92px;
     border-radius: 999px;
+    padding: 8px;
   }
+
+  .pad-icon {
+    font-size: 22px;
+  }
+
+  .pad-label {
+    font-size: 12px;
+  }
+}
+
+/* Forced 90-degree Landscape Mode for iPhone / orientation-locked portrait phones */
+@media (orientation: portrait) {
+  body.force-landscape,
+  html:has(body.force-landscape) {
+    height: 100dvh;
+    overflow: hidden;
+    background: #05070c;
+  }
+
+  body.force-landscape {
+    padding: 0;
+    display: block;
+  }
+
+  body.force-landscape .handheld-stage {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100dvh;
+    height: 100dvw;
+    transform: translate(-50%, -50%) rotate(90deg);
+    transform-origin: center center;
+    background: #05070c;
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+  }
+
+  body.force-landscape .arcade-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+
+  body.force-landscape .title-block {
+    display: none;
+  }
+
+  body.force-landscape .arcade-header {
+    position: absolute;
+    top: 4px;
+    right: 10px;
+    z-index: 40;
+    width: auto;
+    padding: 3px 6px;
+    border-radius: 999px;
+    border-width: 1px;
+    background: rgba(12, 16, 28, 0.86);
+  }
+
+  body.force-landscape .toolbar {
+    display: flex;
+    flex-wrap: nowrap;
+    width: auto;
+    gap: 4px;
+  }
+
+  body.force-landscape #btnFullscreen {
+    grid-column: auto;
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+
+  body.force-landscape .btn {
+    font-size: 11px;
+    padding: 3px 7px;
+  }
+
+  body.force-landscape .cabinet-bezel {
+    padding: 34px 0 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  body.force-landscape .screen-frame {
+    border: none;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  body.force-landscape #gameCanvas {
+    width: auto;
+    height: calc(100dvw - 36px);
+    max-width: 100dvh;
+    aspect-ratio: 16 / 9;
+  }
+
+  body.force-landscape .touch-controls {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+    z-index: 35;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  body.force-landscape .pad-btn {
+    pointer-events: auto;
+    opacity: 0.8;
+  }
+
+  body.force-landscape #touchLeft {
+    min-width: 68px;
+    min-height: 68px;
+    padding: 6px 10px;
+  }
+
+  body.force-landscape #touchRight {
+    min-width: 82px;
+    min-height: 68px;
+    padding: 6px 12px;
+  }
+
+  body.force-landscape .pad-jump {
+    min-width: 92px;
+    min-height: 92px;
+    border-radius: 999px;
+    padding: 8px;
+  }
+
+  body.force-landscape .pad-icon {
+    font-size: 22px;
+  }
+
+  body.force-landscape .pad-label {
+    font-size: 12px;
+  }
+}
+
+/* Native Fullscreen on Desktop / Wide Screens */
+:fullscreen .handheld-stage {
+  height: 100dvh;
+  align-items: center;
+  background: #05070c;
 }
