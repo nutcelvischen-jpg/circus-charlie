@@ -1,0 +1,16 @@
+{
+  "name": "馬戲團 Circus Charlie",
+  "short_name": "馬戲團",
+  "description": "經典紅白機《馬戲團》雙關卡網頁遊戲，支援手機雙手觸控與桌面鍵盤。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0d14",
+  "theme_color": "#0b0d14",
+  "icons": [
+    {
+      "src": "assets/sprites/sprite_clown_lion.png",
+      "sizes": "228x185",
+      "type": "image/png"
+    }
+  ]
+}

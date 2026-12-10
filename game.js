@@ -256,21 +256,48 @@
 
   function bindHoldButton(el, onDown, onUp) {
     if (!el) return;
-    const down = (ev) => {
+    const activePointers = new Set();
+
+    const releasePointer = (ev) => {
+      if (!activePointers.has(ev.pointerId)) return;
+      activePointers.delete(ev.pointerId);
+      if (el.hasPointerCapture && el.hasPointerCapture(ev.pointerId)) {
+        try {
+          el.releasePointerCapture(ev.pointerId);
+        } catch (_err) {}
+      }
+      if (activePointers.size === 0) {
+        el.classList.remove("active");
+        onUp();
+      }
+    };
+
+    el.addEventListener("pointerdown", (ev) => {
       ev.preventDefault();
       SoundFX.unlock();
-      el.classList.add("active");
-      onDown();
-    };
-    const up = (ev) => {
-      ev.preventDefault();
-      el.classList.remove("active");
-      onUp();
-    };
-    el.addEventListener("pointerdown", down);
-    el.addEventListener("pointerup", up);
-    el.addEventListener("pointerleave", up);
-    el.addEventListener("pointercancel", up);
+      if (el.setPointerCapture) {
+        try {
+          el.setPointerCapture(ev.pointerId);
+        } catch (_err) {}
+      }
+      const wasEmpty = activePointers.size === 0;
+      activePointers.add(ev.pointerId);
+      if (wasEmpty) {
+        el.classList.add("active");
+        if (navigator.vibrate) {
+          try {
+            navigator.vibrate(10);
+          } catch (_err) {}
+        }
+        onDown();
+      }
+    });
+
+    el.addEventListener("pointerup", releasePointer);
+    el.addEventListener("pointercancel", releasePointer);
+    el.addEventListener("lostpointercapture", releasePointer);
+    el.addEventListener("contextmenu", (ev) => ev.preventDefault());
+    el.addEventListener("touchstart", (ev) => ev.preventDefault(), { passive: false });
   }
 
   bindHoldButton(
@@ -285,7 +312,18 @@
   );
   bindHoldButton(
     document.getElementById("touchJump"),
-    () => triggerJump(),
+    () => {
+      if (
+        game.state === "TITLE" ||
+        game.state === "STAGE_INTRO" ||
+        game.state === "GAME_OVER" ||
+        game.state === "VICTORY"
+      ) {
+        handlePrimaryConfirm();
+      } else {
+        triggerJump();
+      }
+    },
     () => (keys.jumpHeld = false)
   );
 
@@ -340,6 +378,8 @@
         }
       }
       startStage(1, true);
+    } else if (game.state === "STAGE_INTRO") {
+      game.state = "PLAYING";
     } else if (game.state === "GAME_OVER" || game.state === "VICTORY") {
       startStage(1, true);
     }
@@ -1421,7 +1461,7 @@
 
     ctx.fillStyle = "#cbd5e1";
     ctx.font = "15px 'Microsoft JhengHei', sans-serif";
-    ctx.fillText("按 Enter / 點擊上方關卡開始  ·  方向鍵移動  ·  空白鍵跳躍", W / 2, 455);
+    ctx.fillText("點擊關卡或按 跳躍 / Enter 開始  ·  方向鈕移動  ·  跳躍鈕起跳", W / 2, 455);
   }
 
   function drawTitleButton(x, y, w, h, title, sub, fill) {

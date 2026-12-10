@@ -1,8 +1,8 @@
 # Circus Charlie — 紅白機《馬戲團》網頁重製版 (2-Stage HTML5 Remake)
 
-[![Play on GitHub Pages](https://img.shields.io/badge/Play%20Online-GitHub%20Pages-brightgreen?style=for-the-badge)](https://DrChunChihChen.github.io/circus-charlie/)
+[![Play on GitHub Pages](https://img.shields.io/badge/Play%20Online-GitHub%20Pages-brightgreen?style=for-the-badge)](https://nutcelvischen-jpg.github.io/circus-charlie/)
 
-使用 **Google Flow (Nano Banana 3)** 生成像素風美術、**Python (Pillow)** 自動去背與精靈圖集對齊、加上純原生 **HTML5 Canvas + Web Audio API 8-bit 音效合成器** 製作的經典《馬戲團》雙關卡網頁遊戲。
+使用 **Google Flow (Nano Banana 3)** 生成像素風美術、**Python (Pillow)** 自動去背與精靈圖集對齊、加上純原生 **HTML5 Canvas + Web Audio API 8-bit 音效合成器** 製作的經典《馬戲團》雙關卡網頁遊戲（支援電腦鍵盤與手機雙指觸控）。
 
 ![Lion Running Animation](scripts/lion_run_preview.gif)
 ![Cheering Circus Audience](scripts/bg_crowd_preview.gif)
@@ -11,8 +11,16 @@
 
 ## 線上直接玩 / Play Online
 
-開啟 GitHub Pages 後即可直接遊玩：
-- 👉 **https://DrChunChihChen.github.io/circus-charlie/**
+電腦或手機瀏覽器點擊以下網址即可直接遊玩：
+- 👉 **https://nutcelvischen-jpg.github.io/circus-charlie/**
+
+---
+
+## 手機版觸控與 PWA 安裝
+
+- **螢幕專屬大按鈕**：畫面下方提供清晰的 **◀ 後退**、**▶ 前進** 與紅色大 **▲ 跳躍** 按鈕，支援 **多點觸控（雙指同時按住前進 + 點擊跳躍）** 與觸覺震動回饋，並關閉雙擊縮放與長按選字干擾。
+- **橫屏掌機模式**：手機轉橫時自動放大遊戲畫面，控制鈕自動變成左下 / 右下浮動半透明街機按鍵。
+- **加入主畫面（PWA）**：支援透過手機瀏覽器「加入主畫面」安裝到桌面全螢幕遊玩（內附 `manifest.json`）。
 
 ---
 
@@ -33,12 +41,10 @@
 
 | 按鍵 / 按鈕 | 功能 |
 | --- | --- |
-| `←` / `→` 或 `A` / `D` | 前進加速 / 微調後退 |
-| `Space` / `↑` / `W` | 跳躍 |
-| `P` | 暫停 / 繼續 |
-| `R` | 重新開始目前關卡 |
-| `M` | 開關 8-bit 背景音樂與音效 |
-| 畫面下方虛擬按鈕 | 支援滑鼠點擊與手機觸控遊玩 |
+| 手機螢幕按鈕 `◀ 後退` / `▶ 前進` / `▲ 跳躍` | 雙手同時移動與跳躍 |
+| 電腦鍵盤 `←` / `→` 或 `A` / `D` | 前進加速 / 微調後退 |
+| 電腦鍵盤 `Space` / `↑` / `W` | 跳躍 |
+| `P` / `R` / `M` | 暫停 / 重開 / 開關 8-bit 音樂與音效 |
 
 ---
 
